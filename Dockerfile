@@ -17,6 +17,8 @@ RUN npm run build
 
 FROM node:24-alpine AS production
 
+ARG GIT_SHA=unknown
+ENV APP_VERSION=${GIT_SHA}
 ENV NODE_ENV=production
 ENV PORT=3000
 
